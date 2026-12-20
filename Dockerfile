@@ -9,7 +9,7 @@
 # stage runs on the builder's own platform and cross-compiles, so multi-arch
 # images need no emulation.
 
-FROM --platform=$BUILDPLATFORM golang:1.26.10 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
